@@ -1,0 +1,413 @@
+:root {
+    --orange: #f2762e;        /* 温暖橘色 */
+    --orange-dark: #d85f1b;
+    --ink: #4a3f35;           /* 正文暖深棕 */
+    --ink-light: #f6efe2;     /* 深色背景上的浅字 */
+    --heading: #33291f;       /* 标题深色 */
+    --card: rgba(255, 252, 245, 0.86);
+    --bg: #fffaf0;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+    /* 温馨的草地插画背景 + 暖白柔和遮罩，保证文字清晰 */
+    background-color: var(--bg);
+    background-image: linear-gradient(rgba(255, 250, 240, 0.52), rgba(255, 250, 240, 0.6)), url('bg.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.section {
+    padding: 80px 0;
+}
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--heading);
+    position: relative;
+}
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--orange);
+    margin: 12px auto 0;
+}
+.hero {
+    height: 98vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('hero.jpg'); /* 改成这个 */
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* 与正文一致的暖白遮罩，去掉原来的黑色压暗，上下明暗统一 */
+    background-color: rgba(255, 250, 240, 0.42);
+}
+/* 首屏底部柔和淡出，自然过渡到下方草地背景 */
+.hero-bg {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+}
+.hero h1 {
+    font-size: 4rem;
+    color: var(--heading);
+    margin-bottom: 16px;
+    letter-spacing: 4px;
+}
+.hero-desc {
+    font-size: 1.2rem;
+    max-width: 620px;
+    margin: 0 auto 36px;
+    color: var(--ink);
+}
+/* 首屏文字加白色柔光，与正文处理一致，保证在插画上清晰 */
+.hero h1,
+.hero-desc {
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.8);
+}
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.btn.primary {
+    background-color: var(--orange);
+    color: #fff;
+    border: 1px solid var(--orange);
+}
+.btn.primary:hover {
+    background-color: transparent;
+    color: var(--orange);
+}
+.btn.outline {
+    border: 1px solid var(--heading);
+    color: var(--heading);
+    background: transparent;
+}
+.btn.outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+.about-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.05rem;
+}
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.course-card {
+    background-color: var(--card);
+    /* 左侧暖白遮罩保证文字清晰，右侧露出小新玩偶图，与整体温馨风格呼应 */
+    background-image: linear-gradient(to right, rgba(255, 252, 245, 0.96) 0%, rgba(255, 252, 245, 0.88) 52%, rgba(255, 252, 245, 0.35) 100%), url('12.jpg');
+    background-size: cover, contain;
+    background-position: center, right center;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(180, 150, 110, 0.35);
+    padding: 32px 24px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(140, 105, 65, 0.12);
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.course-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(140, 105, 65, 0.2);
+}
+.course-card h3 {
+    color: var(--heading);
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
+}
+.stat-item {
+    padding: 30px 16px;
+}
+.stat-num {
+    font-size: 3.2rem;
+    font-weight: bold;
+    color: var(--orange);
+    margin-bottom: 8px;
+}
+.stat-label {
+    color: var(--ink);
+    font-size: 1rem;
+}
+/* 遮罩调淡后，给落在插画上的深色文字加白色柔光，保证可读性 */
+.section-title,
+.about-text,
+.stat-num,
+.stat-label,
+.contact-wrap p,
+.footer p {
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.75);
+}
+.contact-wrap {
+    text-align: center;
+    font-size: 1.1rem;
+}
+.contact-wrap p {
+    margin-bottom: 10px;
+}
+.footer {
+    padding: 30px 0;
+    text-align: center;
+    border-top: 1px solid rgba(120, 95, 65, 0.25);
+    color: #7a6a58;
+    font-size: 0.9rem;
+}
+/* 小羊漂浮样式 */
+.sheep-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+.sheep {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    opacity: 0.85;
+    /* 白色小羊在暖色浅背景上加了柔和阴影，保证看得见又有立体感 */
+    filter: drop-shadow(0 4px 6px rgba(120, 90, 60, 0.4));
+    animation: float 8s ease-in-out infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0px) rotate(-6deg); }
+    50% { transform: translateY(-18px) rotate(6deg); }
+    100% { transform: translateY(0px) rotate(-6deg); }
+}
+@media (max-width:760px) {
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .section {
+        padding: 60px 0;
+    }
+    .sheep {
+        width: 36px;
+        height: 36px;
+    }
+}
+/* ===== 导航栏 ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(255, 251, 243, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(160, 130, 95, 0.18);
+    transition: background 0.3s ease;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--heading);
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+.logo:hover {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--orange);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* 汉堡按钮，默认隐藏 */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+.nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--heading);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 移动端菜单 */
+@media (max-width: 760px) {
+    .nav-toggle {
+        display: flex;
+    }
+    .nav-links {
+        position: fixed;
+        top: 64px;
+        right: 0;
+        width: 220px;
+        height: calc(100vh - 64px);
+        flex-direction: column;
+        gap: 0;
+        background: rgba(255, 251, 243, 0.96);
+        backdrop-filter: blur(12px);
+        padding-top: 24px;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+    }
+    .nav-links.open {
+        transform: translateX(0);
+    }
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 14px 0;
+    }
+
+    /* 汉堡动画：展开时变成 X */
+    .nav-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .nav-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .nav-toggle.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+}
+/* ---------------------------------------------------------
+   返回顶部按钮（默认藏着，往下滚 400px 才出现）
+   说明：CSS 只负责"长什么样"，什么时候出现由 JS 决定（加 .show 类名）
+   --------------------------------------------------------- */
+   .to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    color: #fff;
+    background: var(--orange);
+    cursor: pointer;
+    z-index: 60;
+    box-shadow: 0 10px 24px rgba(242, 118, 46, 0.35);
+    /* 默认隐藏：透明 + 不可点 + 稍微下沉 */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .to-top:hover { background: var(--orange-dark); }

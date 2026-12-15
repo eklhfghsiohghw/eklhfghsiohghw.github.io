@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小新 - 个人教学网站</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a href="#" class="logo">小新</a>
+        <button class="nav-toggle" aria-label="菜单" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#courses">我的课程</a></li>
+            <li><a href="#stats">教学数据</a></li>
+            <li><a href="#contact">联系方式</a></li>
+        </ul>
+    </div>
+</nav>
+    <!-- 漂浮小羊容器 -->
+    <div class="sheep-wrap"></div>
+
+    <!-- Hero首屏 -->
+    <section class="hero reveal">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>小新</h1>
+            <p class="hero-desc">研究网络信息安全技术与应用，学了 2 年信息安全技术</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn primary">了解我</a>
+                <a href="#contact" class="btn outline">联系我</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="section reveal">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-wrap">
+                <div class="about-text">
+                    <p>任职于郑州信息科技职业技术学院信息工程学院，专注网络信息安全技术与应用方向，深耕信息安全技术学习与教学工作，主讲网络攻防、mysql数据库、python相关课程，注重理论与实操结合。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我的课程 -->
+    <section id="courses" class="section reveal">
+        <div class="container">
+            <h2 class="section-title">我的课程</h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <h3>网络攻防</h3>
+                    <p>讲解网络攻击原理、防御策略、安全检测与应急防护，掌握基础攻防思维与实操能力。</p>
+                </div>
+                <div class="course-card">
+                    <h3>mysql数据库</h3>
+                    <p>数据库基础、SQL语句、表设计、权限管理、数据安全与数据库加固相关内容。</p>
+                </div>
+                <div class="course-card">
+                    <h3>python</h3>
+                    <p>Python基础语法、脚本编写，用于安全运维、自动化工具开发、数据分析等场景。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据统计 -->
+    <section id="stats" class="section reveal">
+        <div class="container">
+            <h2 class="section-title">教学数据</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-num">2</div>
+                    <div class="stat-label">信息安全学习年限</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">3</div>
+                    <div class="stat-label">主讲课程</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">持续</div>
+                    <div class="stat-label">技术研究</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="section reveal">
+        <div class="container">
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-wrap">
+                <p>邮箱：888888@qq.com</p>
+                <p>单位：郑州信息科技职业技术学院 · 信息工程学院</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 小新 个人教学网站</p>
+        </div>
+    </footer>
+    <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+    <script src="script.js"></script>
+</body>
+</html>
